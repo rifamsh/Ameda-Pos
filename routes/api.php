@@ -14,6 +14,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         return $request->user();
     });
 
+
     Route::apiResource('products', ProductController::class);
 
     Route::post('/transactions', [TransactionController::class, 'store']);
