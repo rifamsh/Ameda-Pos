@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\StoreTransactionRequest;
-use App\Services\TransactionService;
-use App\Repositories\Interfaces\TransactionRepositoryInterface; // Import ini wajib
 use Illuminate\Http\JsonResponse;
+use App\Http\Controllers\Controller;
+use App\Services\TransactionService;
+use App\Http\Resources\TransactionResource;
+use App\Http\Requests\Api\StoreTransactionRequest;
+use App\Repositories\Interfaces\TransactionRepositoryInterface;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class TransactionController extends Controller
 {
@@ -54,9 +56,15 @@ class TransactionController extends Controller
         // Menggunakan repository untuk mencari data
         $transaction = $this->transactionRepository->find($id);
 
-        return response()->json([
-            'success' => true,
-            'data' => $transaction
-        ]);
+        return new TransactionResource($transaction);
+    }
+
+    public function downloadReceipt($id)
+    {
+        $transaction = $this->transactionRepository->find($id);
+
+        $pdf = Pdf::loadView('pdf.receipt', compact('transaction'));
+
+        return $pdf->download('struk-' . $transaction->id . '.pdf');
     }
 }
