@@ -13,9 +13,8 @@ use Barryvdh\DomPDF\Facade\Pdf;
 class TransactionController extends Controller
 {
     protected $transactionService;
-    protected $transactionRepository; // Tambahkan properti ini
+    protected $transactionRepository;
 
-    // Inject kedua dependency: Service (untuk logic jualan) dan Repository (untuk ambil data struk)
     public function __construct(
         TransactionService $transactionService,
         TransactionRepositoryInterface $transactionRepository
@@ -24,9 +23,7 @@ class TransactionController extends Controller
         $this->transactionRepository = $transactionRepository;
     }
 
-    /**
-     * Menyimpan transaksi baru (Jualan)
-     */
+
     public function store(StoreTransactionRequest $request): JsonResponse
     {
         try {
@@ -48,12 +45,10 @@ class TransactionController extends Controller
         }
     }
 
-    /**
-     * Mengambil detail 1 transaksi (Untuk Cetak Struk)
-     */
+
     public function show($id)
     {
-        // Menggunakan repository untuk mencari data
+
         $transaction = $this->transactionRepository->find($id);
 
         return new TransactionResource($transaction);

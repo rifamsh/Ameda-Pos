@@ -21,10 +21,7 @@ class ProductController extends Controller
         $this->productService = $productService;
     }
 
-    /**
-     * Menampilkan semua produk.
-     * Semua user (Admin & Kasir) biasanya boleh melihat stok.
-     */
+
     public function index(): JsonResponse
     {
         $this->authorize('viewAny', Product::class);
@@ -35,10 +32,7 @@ class ProductController extends Controller
         ]);
     }
 
-    /**
-     * Menambahkan produk baru.
-     * Hanya Admin yang boleh (diatur di ProductPolicy).
-     */
+
     public function store(StoreProductRequest $request): JsonResponse
     {
         $this->authorize('create', Product::class);
@@ -52,9 +46,6 @@ class ProductController extends Controller
         ], 201);
     }
 
-    /**
-     * Menampilkan detail produk.
-     */
     public function show($id): JsonResponse
     {
         $product = $this->productService->getProductById($id);
@@ -69,16 +60,13 @@ class ProductController extends Controller
         ]);
     }
 
-    /**
-     * Memperbarui data produk.
-     * Hanya Admin yang boleh.
-     */
+
     public function update(UpdateProductRequest $request, $id): JsonResponse
     {
-        // Ambil data produk dulu untuk dicek oleh Policy
+
         $product = Product::findOrFail($id);
 
-        // Cek apakah user boleh update produk ini
+
         $this->authorize('update', $product);
 
         $updatedProduct = $this->productService->updateProduct($id, $request->validated());
@@ -90,16 +78,13 @@ class ProductController extends Controller
         ]);
     }
 
-    /**
-     * Menghapus produk.
-     * Hanya Admin yang boleh.
-     */
+
     public function destroy($id): JsonResponse
     {
-        // Ambil data produk dulu untuk dicek oleh Policy
+
         $product = Product::findOrFail($id);
 
-        // Cek apakah user boleh delete produk ini
+
         $this->authorize('delete', $product);
 
         $this->productService->deleteProduct($id);

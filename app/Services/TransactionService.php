@@ -22,11 +22,11 @@ class TransactionService
 
     public function processTransaction(array $data, $userId)
     {
-        // Mulai Database Transaction
+
         DB::beginTransaction();
 
         try {
-            // 1. Siapkan data header transaksi
+
             $transactionData = [
                 'user_id' => $userId,
                 'total_price' => $data['total_price'],
@@ -38,19 +38,19 @@ class TransactionService
 
             $details = [];
             foreach ($data['items'] as $item) {
-                // 2. Ambil data produk untuk cek harga & stok terbaru
+
                 $product = $this->productRepo->findById($item['product_id']);
 
                 if (!$product || $product->stock < $item['quantity']) {
                     throw new Exception("Stok produk {$product->name} tidak mencukupi.");
                 }
 
-                // 3. Kurangi stok produk melalui ProductRepository
+
                 $this->productRepo->update($product->id, [
                     'stock' => $product->stock - $item['quantity']
                 ]);
 
-                // 4. Siapkan data detail
+
                 $details[] = [
                     'product_id' => $item['product_id'],
                     'quantity' => $item['quantity'],
@@ -59,13 +59,13 @@ class TransactionService
                 ];
             }
 
-            // 5. Simpan semua detail transaksi
+
             $transaction->details()->createMany($details);
 
-            DB::commit(); // Selesai dan simpan permanen
+            DB::commit();
             return $transaction->load('details.product');
         } catch (Exception $e) {
-            DB::rollBack(); // Batalkan semua jika ada error atau stok kurang
+            DB::rollBack();
             throw $e;
         }
     }

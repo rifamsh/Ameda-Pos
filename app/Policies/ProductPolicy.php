@@ -7,26 +7,24 @@ use App\Models\User;
 
 class ProductPolicy
 {
-    /**
-     * Admin bisa melakukan segalanya, Kasir hanya bisa lihat.
-     */
+
     public function viewAny(User $user): bool
     {
-        return true; // Semua bisa lihat daftar produk
+        return true;
     }
 
     public function create(User $user): bool
     {
-        return $user->isAdmin(); // Hanya admin yang bisa tambah produk
+        return $user->isAdmin();
     }
 
     public function update(User $user, Product $product): bool
     {
-        return $user->isAdmin(); // Hanya admin yang bisa edit produk
+        return $user->isAdmin();
     }
 
     public function delete(User $user, Product $product): bool
     {
-        return $user->isAdmin(); // Hanya admin yang bisa hapus produk
+        return $user->isAdmin();
     }
 }

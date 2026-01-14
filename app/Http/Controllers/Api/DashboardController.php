@@ -12,7 +12,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // 1. Statistik Dasar (Total Hari Ini)
+        // 1. Statistik Dasar 
         $today = date('Y-m-d');
         $stats = [
             'today_revenue' => (float) Transaction::whereDate('created_at', $today)->sum('total_price'),
@@ -29,7 +29,7 @@ class DashboardController extends Controller
             ->orderBy('date', 'ASC')
             ->get();
 
-        // 3. Top 5 Produk Paling Laku
+
         $topProducts = TransactionDetail::with('product')
             ->select('product_id', DB::raw('SUM(quantity) as total_sold'))
             ->groupBy('product_id')

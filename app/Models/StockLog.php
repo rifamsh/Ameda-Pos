@@ -17,9 +17,7 @@ class StockLog extends Model
         'reason'
     ];
 
-    /**
-     * Relasi: Log stok ini mencatat perubahan untuk satu produk tertentu.
-     */
+
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);

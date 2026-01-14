@@ -8,7 +8,7 @@ class StoreProductRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // Set ke true karena keamanan sudah dijaga middleware Sanctum
+        return true;
     }
 
     public function rules(): array

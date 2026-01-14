@@ -13,7 +13,7 @@ class UpdateProductRequest extends FormRequest
 
     public function rules(): array
     {
-        // Ambil ID produk dari URL agar validasi unique barcode mengabaikan produk ini sendiri
+
         $productId = $this->route('product');
 
         return [

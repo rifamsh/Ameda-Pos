@@ -25,7 +25,7 @@ class AuthController extends Controller
             ], 401);
         }
 
-        // Hapus token lama jika ada (optional, agar hanya 1 session aktif)
+        
         $user->tokens()->delete();
 
         $token = $user->createToken('auth_token')->plainTextToken;

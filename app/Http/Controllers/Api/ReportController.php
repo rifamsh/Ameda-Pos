@@ -18,7 +18,7 @@ class ReportController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        // Default laporan hari ini jika tanggal tidak diisi
+
         $startDate = $request->query('start_date', date('Y-m-d'));
         $endDate = $request->query('end_date', date('Y-m-d'));
 

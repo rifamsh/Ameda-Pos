@@ -17,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // Hubungkan Interface dengan Repository
+
         $this->app->bind(
             \App\Repositories\Interfaces\ProductRepositoryInterface::class,
             \App\Repositories\Eloquent\ProductRepository::class
@@ -34,10 +34,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Registrasi Policy secara eksplisit (Penting untuk Otorisasi)
+
         Gate::policy(Product::class, ProductPolicy::class);
 
-        // Pengaturan Throttle (Rate Limiting)
+
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
