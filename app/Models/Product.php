@@ -15,8 +15,16 @@ class Product extends Model
         'name',
         'stock',
         'price_retail',
-        'price_wholesale'
     ];
+
+    public static function generateBarcode(): string
+    {
+        do {
+            $barcode = now()->format('ymd') . str_pad(random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+        } while (static::where('barcode', $barcode)->exists());
+
+        return $barcode;
+    }
 
     public function category()
     {

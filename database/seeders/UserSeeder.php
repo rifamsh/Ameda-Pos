@@ -10,8 +10,7 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Hapus user lama agar tidak duplikat saat testing
-        User::whereIn('email', ['admin@ameda.com', 'kasir@ameda.com'])->delete();
+        User::whereIn('email', ['admin@ameda.com', 'kasir@ameda.com', 'kasir2@ameda.com'])->delete();
 
         User::create([
             'name' => 'Admin Ameda',
@@ -23,6 +22,13 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Kasir Ameda',
             'email' => 'kasir@ameda.com',
+            'password' => Hash::make('password'),
+            'role' => 'kasir',
+        ]);
+
+        User::create([
+            'name' => 'Kasir 2',
+            'email' => 'kasir2@ameda.com',
             'password' => Hash::make('password'),
             'role' => 'kasir',
         ]);

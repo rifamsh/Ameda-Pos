@@ -2,19 +2,26 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Category;
 use Illuminate\Database\Seeder;
 
 class CategorySeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        \App\Models\Category::create([
-            'name' => 'Elektronik',
+        $categories = [
+            'Makanan Ringan',
+            'Minuman',
+            'Sembako',
+            'Rokok & Linting',
+            'Alat Tulis',
+            'Perawatan Diri',
+            'Pembersih',
+            'Minuman Kemasan',
+        ];
 
-        ]);
+        foreach ($categories as $name) {
+            Category::create(compact('name'));
+        }
     }
 }

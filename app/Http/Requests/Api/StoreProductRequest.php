@@ -19,7 +19,6 @@ class StoreProductRequest extends FormRequest
             'barcode'         => 'required|string|unique:products,barcode',
             'stock'           => 'required|integer|min:0',
             'price_retail'    => 'required|numeric|min:0',
-            'price_wholesale' => 'required|numeric|min:0',
         ];
     }
 }
