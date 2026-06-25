@@ -1,65 +1,134 @@
-<<<<<<< HEAD
+<p align="center"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></p>
 
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AMEDA POS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi **Point of Sale (POS)** berbasis web untuk toko retail kecil-menengah (toko kelontong) yang dibangun menggunakan Laravel 12, Tailwind CSS v4, Alpine.js, dan MySQL.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Dashboard** — Ringkasan pendapatan hari ini, jumlah transaksi, grafik penjualan 7 hari, dan 5 produk terlaris.
+- **POS / Kasir** — Antar muka kasir cepat dengan grid produk, filter kategori, pencarian nama/barcode, scanner barcode, keranjang belanja, pembayaran Tunai (dengan hitung kembalian) dan QRIS, serta cetak ulang struk PDF.
+- **Manajemen Produk** — CRUD produk, barcode otomatis (format YYMMDD + 5 digit random), cetak barcode (SVG), indikator stok menipis (stok <= 5).
+- **Manajemen Kategori** — CRUD kategori dengan jumlah produk, proteksi hapus kategori yang masih memiliki produk.
+- **Riwayat Transaksi** — Daftar transaksi dengan filter tanggal, detail modal, unduh struk PDF.
+- **Laporan Penjualan** — Laporan rekap dengan filter tanggal, total transaksi, total pendapatan, total tunai, total transfer.
+- **API RESTful** — Endpoint JSON untuk integrasi dengan aplikasi lain (dilindungi Sanctum).
+- **Manajemen Stok** — Catat perubahan stok (masuk, keluar, rusak, penyesuaian) melalui tabel `stock_logs`.
 
--   [Simple, fast routing engine](https://laravel.com/docs/routing).
--   [Powerful dependency injection container](https://laravel.com/docs/container).
--   Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
--   Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
--   Database agnostic [schema migrations](https://laravel.com/docs/migrations).
--   [Robust background job processing](https://laravel.com/docs/queues).
--   [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Bagian       | Teknologi                                    |
+| ------------ | -------------------------------------------- |
+| **Backend**  | Laravel 12, PHP ^8.2                         |
+| **Database** | MySQL                                        |
+| **Frontend** | Blade + Alpine.js ^3.15.12                   |
+| **CSS**      | Tailwind CSS v4                              |
+| **Build**    | Vite ^7                                      |
+| **Auth API** | Laravel Sanctum                              |
+| **PDF**      | barryvdh/laravel-dompdf                      |
+| **Barcode**  | picqer/php-barcode-generator (Code 128, SVG) |
 
-## Learning Laravel
+## Persyaratan Sistem
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP ^8.2
+- Composer
+- Node.js & NPM
+- MySQL 8.x
+- Extensi PHP: `BCMath`, `Ctype`, `Fileinfo`, `JSON`, `Mbstring`, `OpenSSL`, `PDO`, `Tokenizer`, `XML`, `GD` (untuk barcode)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Instalasi
 
-## Laravel Sponsors
+```bash
+# Clone repositori
+git clone <repo-url> ameda-pos
+cd ameda-pos
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# Install dependensi PHP
+composer install
 
-### Premium Partners
+# Install dependensi frontend
+npm install
 
--   **[Vehikl](https://vehikl.com)**
--   **[Tighten Co.](https://tighten.co)**
--   **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
--   **[64 Robots](https://64robots.com)**
--   **[Curotec](https://www.curotec.com/services/technologies/laravel)**
--   **[DevSquad](https://devsquad.com/hire-laravel-developers)**
--   **[Redberry](https://redberry.international/laravel-development)**
--   **[Active Logic](https://activelogic.com)**
+# Salin file environment
+cp .env.example .env
+# - atau di Windows: copy .env.example .env
 
-## Contributing
+# Generate key aplikasi
+php artisan key:generate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Konfigurasi database di .env:
+# DB_CONNECTION=mysql
+# DB_HOST=127.0.0.1
+# DB_PORT=3306
+# DB_DATABASE=pos_app
+# DB_USERNAME=root
+# DB_PASSWORD=
 
-## Code of Conduct
+# Jalankan migrasi dan seeder
+php artisan migrate --seed
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Compile asset frontend (dev)
+npm run dev
 
-## Security Vulnerabilities
+# Jalankan server
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Buka `http://localhost:8000` di browser.
 
-## License
+## Akun Demo
 
-# The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Role      | Email             | Password   |
+| --------- | ----------------- | ---------- |
+| **Admin** | `admin@ameda.com` | `password` |
+| **Kasir** | `kasir@ameda.com` | `password` |
 
-# ameda-api
+## Role Pengguna
 
-> > > > > > > 03cfa4f2e38c1e4c291b350e2dc822203fdb3aad
+- **Admin** — Akses penuh ke semua fitur (dashboard, POS, produk, kategori, transaksi, laporan).
+- **Kasir** — Hanya akses ke halaman POS dan dashboard.
+
+## Struktur Database
+
+| Tabel                 | Keterangan                                |
+| --------------------- | ----------------------------------------- |
+| `users`               | Pengguna (admin/kasir)                    |
+| `categories`          | Kategori produk (UUID)                    |
+| `products`            | Produk dengan barcode, stok, harga (UUID) |
+| `stock_logs`          | Riwayat perubahan stok (UUID)             |
+| `transactions`        | Transaksi penjualan (UUID)                |
+| `transaction_details` | Item per transaksi (UUID)                 |
+
+Semua tabel bisnis menggunakan **UUID** sebagai primary key.
+
+## Arsitektur
+
+- **Repository Pattern** — Pemisahan akses data melalui `App\Repositories\*`
+- **Service Layer** — Logika bisnis di `App\Services\*` (ProductService, TransactionService, ReportService)
+- **Policy** — Otorisasi berbasi policy (ProductPolicy)
+- **Gates** — Gate `admin-access` untuk routing
+- **API Resources** — Transformasi response API (ProductResource, TransactionResource)
+
+## API
+
+Semua endpoint API dilindungi token Sanctum.
+
+```
+POST   /api/auth/login               # Login, dapatkan token
+POST   /api/auth/logout              # Logout
+GET    /api/user                      # Info pengguna saat ini
+GET    /api/dashboard/stats           # Statistik dashboard
+GET    /api/products                  # Daftar produk
+POST   /api/products                  # Tambah produk
+GET    /api/products/{id}             # Detail produk
+PUT    /api/products/{id}             # Update produk
+DELETE /api/products/{id}             # Hapus produk
+POST   /api/transactions              # Buat transaksi
+GET    /api/transactions/{id}         # Detail transaksi
+GET    /api/transactions/{id}/pdf     # Unduh struk PDF
+GET    /api/reports                   # Laporan penjualan
+```
+
+## Lisensi
+
+Proyek ini menggunakan lisensi [MIT](https://opensource.org/licenses/MIT).
